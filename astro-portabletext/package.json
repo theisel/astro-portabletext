@@ -2,14 +2,17 @@
   "name": "astro-portabletext",
   "version": "1.0.1",
   "type": "module",
-  "description": "A flexible and customizable library for rendering Portable Text content in your Astro projects",
+  "description": "A native Astro renderer for the Portable Text content format.",
   "keywords": [
     "astro",
-    "withastro",
     "astro-component",
+    "cms",
     "portable-text",
+    "portabletext",
+    "rich-text",
+    "richtext",
     "typescript",
-    "ui"
+    "withastro"
   ],
   "author": "Tom Theisel <tom.theisel@gmail.com>",
   "license": "ISC",

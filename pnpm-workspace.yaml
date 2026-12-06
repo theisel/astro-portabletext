@@ -9,3 +9,13 @@ trustPolicy: no-downgrade
 
 allowBuilds:
   sharp: true
+
+audit:
+  ignore:
+    # Dev-only: typedoc@0.28.20 depends on minimatch@10 (minimatch@11 breaks TypeDoc)
+    # Refer to:
+    # - https://github.com/TypeStrong/typedoc/issues/3150
+    # - https://github.com/TypeStrong/typedoc/issues/3169
+    # - https://github.com/nhost/nhost/commit/1cc7be6f4b6695af1bd8665003a70bf7c6df08b0
+    - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4

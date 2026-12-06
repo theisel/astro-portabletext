@@ -17,12 +17,35 @@ A flexible library for rendering [Portable Text](https://portabletext.org/) cont
 npm install astro-portabletext
 ```
 
+## Quick Start
+
+```tsx
+---
+import { PortableText } from "astro-portabletext";
+
+const payload = [
+  // Portable Text payload
+];
+
+const components = {
+  // Custom components
+};
+---
+
+<PortableText value={payload} {components} />
+```
+
 ## Features
 
-- **Core components** for common rich text elements.
-- **Custom rendering** using `slots` or your own `components`.
+- **Core components** for standard rich text elements.
+- **Custom rendering** using Astro `slots` or custom `components`.
 - **Flexible control** with the `render` function via `usePortableText`.
-- **Built with** TypeScript support.
+- **CMS-agnostic design** for any Portable Text source.
+- **TypeScript support** with dedicated type exports (`astro-portabletext/types`).
+
+## Ecosystem
+
+`astro-portabletext` supports Portable Text from any content source, including [Sanity](https://www.sanity.io/), and is used by [EmDash](https://emdashcms.com/), an open-source CMS built for Astro.
 
 ## Demonstration
 
@@ -35,23 +58,6 @@ View live examples:
 
 - [Documentation](docs/README.md)
 - [Examples](examples/README.md)
-
-## Sanity
-
-Sanity has forked `astro-portabletext` as [`@portabletext/astro`](https://www.npmjs.com/package/@portabletext/astro), which is maintained under the `@portabletext` organization.
-
-### Continue with `astro-portabletext`
-
-If you're already using `astro-portabletext`, you can continue using it as-is. There is no requirement to migrate.
-
-### Migrate to `@portabletext/astro`
-
-If you would prefer to use the Sanity-maintained fork, see their [migration guide](https://www.npmjs.com/package/@portabletext/astro#migrating-from-astro-portabletext) for instructions.
-
-### Additional Sanity + Astro resources
-
-- [Sanity Integration for Astro](https://www.sanity.io/plugins/sanity-astro)
-- [Building a Blog with Sanity and Astro](https://www.sanity.io/guides/sanity-astro-blog)
 
 ## Contributing
 

@@ -7,13 +7,13 @@
   "license": "ISC",
   "scripts": {
     "deps-up:safe-install": "pnpm up --lockfile-only && pnpm audit && pnpm install",
-    "launch-demo": "astro --root demo dev",
     "format": "prettier -w **/*.{astro,js,jsx,mjs,svelte,ts,tsx}",
+    "generate-docs": "typedoc && prettier --write docs/types/",
+    "launch-demo": "astro --root demo dev",
     "lint": "eslint .",
     "prepare": "husky || true",
-    "generate-docs": "typedoc && prettier --write docs/types/",
-    "test:ci": "pnpm --filter lab test:ci",
-    "test": "pnpm --filter lab test"
+    "test": "pnpm --filter lab test",
+    "test:ci": "pnpm --filter lab test:ci"
   },
   "repository": {
     "type": "git",

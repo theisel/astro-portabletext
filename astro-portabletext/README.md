@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/astro-portabletext.svg?style=flat-square)](https://npmjs.com/package/astro-portabletext)
 ![license](https://img.shields.io/npm/l/astro-portabletext?style=flat-square)
 
-A flexible library for rendering [Portable Text](https://portabletext.org/) content in [Astro](https://astro.build/) projects.
+A native [Astro](https://astro.build/) renderer for the [Portable Text](https://portabletext.org/) content format.
 
 **Prerequisites:**
 
@@ -18,10 +18,15 @@ npm install astro-portabletext
 
 ## Features
 
-- **Core components** for common rich text elements.
-- **Custom rendering** using `slots` or your own `components`.
+- **Core components** for standard rich text elements.
+- **Custom rendering** using Astro `slots` or custom `components`.
 - **Flexible control** with the `render` function via `usePortableText`.
-- **Built with** TypeScript support.
+- **CMS-agnostic design** for any Portable Text source.
+- **TypeScript support** with dedicated type exports (`astro-portabletext/types`).
+
+## Ecosystem
+
+`astro-portabletext` supports Portable Text from any content source, including [Sanity](https://www.sanity.io/), and is used by [EmDash](https://emdashcms.com/), an open-source CMS built for Astro.
 
 ## Demonstration
 
@@ -34,6 +39,7 @@ View live examples:
 
 - [Documentation](https://github.com/theisel/astro-portabletext/blob/main/docs/README.md)
 - [Examples](https://github.com/theisel/astro-portabletext/blob/main/examples/README.md)
+- [llms.txt](https://github.com/theisel/astro-portabletext/blob/main/astro-portabletext/llms.txt)
 
 ## Usage
 
@@ -82,7 +88,6 @@ const components = {
   </fragment>
 </PortableText>
 
-
 <style>
   .mark:where(strong) {
     /* styles */
@@ -114,6 +119,7 @@ import {
   mergeComponents,
   spanToPlainText,
   toPlainText,
+  uriLooksSafe,
   usePortableText,
 } from "astro-portabletext";
 ```

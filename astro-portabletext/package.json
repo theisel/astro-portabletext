@@ -40,9 +40,10 @@
   },
   "homepage": "https://github.com/theisel/astro-portabletext#readme",
   "scripts": {
+    "check": "pnpm check:astro && pnpm check:ts",
     "check:astro": "astro check --root components",
     "check:ts": "pnpm exec tsc --noEmit",
-    "check": "pnpm check:astro && pnpm check:ts"
+    "deps-up:safe-install": "pnpm up --lockfile-only && pnpm audit && pnpm install"
   },
   "dependencies": {
     "@portabletext/toolkit": "^6.0.0",

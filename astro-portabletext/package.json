@@ -49,8 +49,8 @@
     "deps-up:safe-install": "pnpm up --lockfile-only && pnpm audit && pnpm install"
   },
   "dependencies": {
-    "@portabletext/toolkit": "^6.0.0",
-    "@portabletext/types": "^4.0.2"
+    "@portabletext/toolkit": "^6.1.1",
+    "@portabletext/types": "^4.0.3"
   },
   "peerDependencies": {
     "astro": ">=4.6.0"

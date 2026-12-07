@@ -7,20 +7,15 @@
 Utility functions to help you work with Portable Text content:
 
 ```js
-// v0.11.0+
 import {
+  // --- v0.11.0+ ---
   mergeComponents,
   spanToPlainText,
   toPlainText,
   usePortableText,
+  // --- v1.1.0+ ---
+  uriLooksSafe,
 } from "astro-portabletext";
-
-// Removed in `v1.0.0`
-import {
-  mergeComponents,
-  toPlainText,
-  usePortableText,
-} from "astro-portabletext/utils";
 ```
 
 ## `usePortableText`
@@ -50,6 +45,17 @@ Extracts the text content from Portable Text blocks, preserving spacing.
 > **spanToPlainText**(`span`): `string`
 
 > **Added in `v0.11.0`**
+>
 > Returns plain text from a Portable Text span, useful for extracting text from nested nodes.
 
 **See also:** The `@portabletext/toolkit` [spanToPlainText](https://portabletext.github.io/toolkit/functions/spanToPlainText.html) documentation.
+
+## `uriLooksSafe`
+
+> **uriLooksSafe**(`uri`: `string`): `boolean`
+
+> **Added in `v1.1.0`**
+>
+> Checks whether a URI is safe to use as a link `href`. Allows `http`, `https`, `mailto`, and `tel` protocols, as well as hash links (`#`) and relative URLs, while rejecting unsafe schemes such as `javascript:` or `data:`.
+
+**See also:** The `@portabletext/toolkit` [uriLooksSafe](https://portabletext.github.io/toolkit/functions/uriLooksSafe.html) documentation.

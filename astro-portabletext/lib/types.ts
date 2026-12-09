@@ -301,6 +301,7 @@ export type MissingComponentHandler = (
 
 /**
  * Properties for the `RenderHandler` function.
+ * @internal
  *
  * @typeParam T - Type of Portable Text value.
  * @typeParam Children - Type of children.
@@ -328,6 +329,7 @@ export type RenderHandlerProps<
 
 /**
  * The shape of the render component function.
+ * @internal
  *
  * @typeParam T - Type of Portable Text value.
  * @typeParam Children - Type of children.

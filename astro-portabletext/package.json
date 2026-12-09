@@ -31,7 +31,8 @@
   "files": [
     "CHANGELOG.md",
     "components",
-    "lib"
+    "lib",
+    "llms.txt"
   ],
   "repository": {
     "type": "git",

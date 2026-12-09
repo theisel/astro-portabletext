@@ -9,17 +9,18 @@
   "scripts": {
     "build:fixture": "astro build --root fixtures --silent",
     "check": "astro check --root fixtures",
+    "deps-up:safe-install": "pnpm up --lockfile-only && pnpm audit && pnpm install",
+    "test": "pnpm test:ci",
+    "test:ci": "pnpm --filter astro-portabletext check && pnpm check && pnpm test:unit && pnpm test:component",
     "test:component": "pnpm build:fixture && vitest run tests/integration",
     "test:unit": "vitest run tests/unit",
-    "test:watch": "vitest",
-    "test:ci": "pnpm --filter astro-portabletext check && pnpm check && pnpm test:unit && pnpm test:component",
-    "test": "pnpm test:ci"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "astro-portabletext": "workspace:*"
   },
   "devDependencies": {
-    "cheerio": "1.2.0",
-    "vitest": "^4.1.10"
+    "cheerio": "^1.2.0",
+    "vitest": "^5.1.2"
   }
 }

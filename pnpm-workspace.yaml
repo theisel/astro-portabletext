@@ -19,3 +19,8 @@ audit:
     # - https://github.com/nhost/nhost/commit/1cc7be6f4b6695af1bd8665003a70bf7c6df08b0
     - GHSA-g3hv-75wg-m249
     - GHSA-c859-jr93-m5j4
+    # Dev/build-only: cheerio@1.2.0 (lab) and astro@7.4.14 > svgo@4.1.0 depend on css-what@6/7 (<8.1.0)
+    # Remove once upstream svgo/astro and cheerio update to css-what@>=8.1.0
+    - GHSA-4x64-245j-54h4
+    - GHSA-2xp8-p559-r942
+    - GHSA-9j36-46c5-8qff

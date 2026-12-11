@@ -23,7 +23,7 @@ to use when rendering a span or inline object with this type.
 ### \_key?
 
 ```ts
-optional _key?: string;
+_key?: string;
 ```
 
 Uniquely identifies this object within its parent block.

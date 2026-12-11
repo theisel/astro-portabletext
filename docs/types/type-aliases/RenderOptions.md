@@ -15,7 +15,7 @@ Options for the `render` function accessed via `usePortableText`.
 ### type?
 
 ```ts
-optional type?: RenderHandler<TypedObject, never>;
+type?: RenderHandler<TypedObject, never>;
 ```
 
 Custom render function for custom types.
@@ -25,7 +25,7 @@ Custom render function for custom types.
 ### block?
 
 ```ts
-optional block?: RenderHandler<Block>;
+block?: RenderHandler<Block>;
 ```
 
 Custom render function for block nodes.
@@ -35,7 +35,7 @@ Custom render function for block nodes.
 ### list?
 
 ```ts
-optional list?: RenderHandler<List>;
+list?: RenderHandler<List>;
 ```
 
 Custom render function for list nodes.
@@ -45,7 +45,7 @@ Custom render function for list nodes.
 ### listItem?
 
 ```ts
-optional listItem?: RenderHandler<ListItem>;
+listItem?: RenderHandler<ListItem>;
 ```
 
 Custom render function for list item nodes.
@@ -55,7 +55,7 @@ Custom render function for list item nodes.
 ### mark?
 
 ```ts
-optional mark?: RenderHandler<Mark>;
+mark?: RenderHandler<Mark>;
 ```
 
 Custom render function for mark nodes.
@@ -65,7 +65,7 @@ Custom render function for mark nodes.
 ### text?
 
 ```ts
-optional text?: RenderHandler<TextNode, never>;
+text?: RenderHandler<TextNode, never>;
 ```
 
 Custom render function for text nodes.
@@ -75,7 +75,7 @@ Custom render function for text nodes.
 ### hardBreak?
 
 ```ts
-optional hardBreak?: RenderHandler<TextNode, never>;
+hardBreak?: RenderHandler<TextNode, never>;
 ```
 
 Custom render function for hard breaks.

@@ -12,9 +12,9 @@ Component props type for [Mark](../interfaces/Mark.md).
 
 ## Type Parameters
 
-| Type Parameter                                                     | Default type |
-| ------------------------------------------------------------------ | ------------ |
-| `MarkDef` _extends_ `Record`\<`string`, `unknown`\> \| `undefined` | `undefined`  |
+| Type Parameter                                                                                         | Default type |
+| ------------------------------------------------------------------------------------------------------ | ------------ |
+| <a id="type-parameter-markdef"></a> `MarkDef` _extends_ `Record`\<`string`, `unknown`\> \| `undefined` | `undefined`  |
 
 ## Remarks
 

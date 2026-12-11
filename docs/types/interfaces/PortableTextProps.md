@@ -8,9 +8,9 @@ Properties for the `PortableText` component.
 
 ## Type Parameters
 
-| Type Parameter                                    | Default type                                  | Description                  |
-| ------------------------------------------------- | --------------------------------------------- | ---------------------------- |
-| `Value` _extends_ [`TypedObject`](TypedObject.md) | `PortableTextBlock` \| `ArbitraryTypedObject` | Type of Portable Text value. |
+| Type Parameter                                                                      | Default type                                  | Description                  |
+| ----------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------- |
+| <a id="type-parameter-value"></a> `Value` _extends_ [`TypedObject`](TypedObject.md) | `PortableTextBlock` \| `ArbitraryTypedObject` | Type of Portable Text value. |
 
 ## Properties
 
@@ -27,7 +27,7 @@ Portable Text value.
 ### components?
 
 ```ts
-optional components?: Partial<PortableTextComponents>;
+components?: Partial<PortableTextComponents>;
 ```
 
 Components to render nodes.
@@ -37,7 +37,7 @@ Components to render nodes.
 ### onMissingComponent?
 
 ```ts
-optional onMissingComponent?:
+onMissingComponent?:
   | boolean
   | MissingComponentHandler;
 ```
@@ -54,7 +54,7 @@ Function to call when an `unknown` component type is encountered.
 ### listNestingMode?
 
 ```ts
-optional listNestingMode?: ToolkitListNestMode;
+listNestingMode?: ToolkitListNestMode;
 ```
 
 Defines how nested lists are rendered. Defaults to `html`.

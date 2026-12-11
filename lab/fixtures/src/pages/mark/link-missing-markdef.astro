@@ -1,0 +1,21 @@
+---
+import { PortableText } from "astro-portabletext";
+import Layout from "@/layouts/Default.astro";
+
+const blocks = [
+  {
+    _type: "block",
+    children: [
+      {
+        _type: "span",
+        text: "test.com",
+        marks: ["link"],
+      },
+    ],
+  },
+];
+---
+
+<Layout>
+  <PortableText value={blocks} />
+</Layout>

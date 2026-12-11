@@ -14,6 +14,6 @@ Defines a component or a mapping of components.
 
 ## Type Parameters
 
-| Type Parameter                                              | Default type |
-| ----------------------------------------------------------- | ------------ |
-| `T` _extends_ [`TypedObject`](../interfaces/TypedObject.md) | `any`        |
+| Type Parameter                                                                            | Default type |
+| ----------------------------------------------------------------------------------------- | ------------ |
+| <a id="type-parameter-t"></a> `T` _extends_ [`TypedObject`](../interfaces/TypedObject.md) | `any`        |

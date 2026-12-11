@@ -4,7 +4,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/astro-portabletext.svg?style=flat-square)](https://npmjs.com/package/astro-portabletext)
 ![license](https://img.shields.io/npm/l/astro-portabletext?style=flat-square)
 
-A flexible library for rendering [Portable Text](https://portabletext.org/) content in [Astro](https://astro.build/) projects.
+A native [Astro](https://astro.build/) renderer for the [Portable Text](https://portabletext.org/) content format.
 
 **Prerequisites:**
 
@@ -58,6 +58,7 @@ View live examples:
 
 - [Documentation](docs/README.md)
 - [Examples](examples/README.md)
+- [llms.txt](astro-portabletext/llms.txt)
 
 ## Contributing
 

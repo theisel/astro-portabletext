@@ -16,9 +16,9 @@ Base props type for Portable Text components.
 
 ## Type Parameters
 
-| Type Parameter                                | Description                                                 |
-| --------------------------------------------- | ----------------------------------------------------------- |
-| `N` _extends_ [`TypedObject`](TypedObject.md) | Type of Portable Text node received on the `node` property. |
+| Type Parameter                                                              | Description                                                 |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| <a id="type-parameter-n"></a> `N` _extends_ [`TypedObject`](TypedObject.md) | Type of Portable Text node received on the `node` property. |
 
 ## Properties
 

@@ -1,0 +1,134 @@
+# astro-portabletext
+
+> A native Astro renderer for the Portable Text content format.
+
+- Package: `astro-portabletext`
+- Repository: https://github.com/theisel/astro-portabletext
+- Portable Text specification: https://www.portabletext.org/specification/
+- Prerequisites: Astro `>=4.6.0`, Node.js `>=22.12.0`
+- Install: `npm install astro-portabletext`
+
+**Important notes:**
+
+- `astro-portabletext` renders Portable Text data using Astro components and slots.
+- Portable Text is a content format, independent of its source. It can come from CMSs (such as Sanity), local files, or custom pipelines.
+- Content retrieval is the responsibility of the consuming application.
+
+**Entrypoints:**
+
+```ts
+import {
+  PortableText,
+  mergeComponents,
+  spanToPlainText,
+  toPlainText,
+  uriLooksSafe,
+  usePortableText,
+} from "astro-portabletext";
+
+import { Block, List, ListItem, Mark } from "astro-portabletext/components";
+
+import type {
+  /* --- Nodes --- */
+  Block,
+  List,
+  ListItem,
+  Mark,
+  TextNode,
+  TypedObject,
+  /* --- Component props --- */
+  BlockProps,
+  ListItemProps,
+  ListProps,
+  MarkProps,
+  PortableTextProps,
+  Props,
+  TextNodeProps,
+  TypedObjectProps,
+  /* --- Config & context --- */
+  Context,
+  MissingComponentHandler,
+  PortableTextComponents,
+  RenderOptions,
+  SomePortableTextComponents,
+} from "astro-portabletext/types";
+```
+
+> Important: `astro-portabletext/utils` was removed in `v1.0.0`; import all utilities from `"astro-portabletext"`.
+
+**PortableText component props:**
+
+- `value`: `TypedObject | TypedObject[]` — Portable Text block or array of blocks.
+- `components?`: `SomePortableTextComponents` — Custom component overrides.
+- `onMissingComponent?`: `MissingComponentHandler | boolean` — Defaults to `true` (console warnings). Pass `false` to silence or a callback `(message, { type, nodeType }) => void`.
+- `listNestingMode?`: `"html" | "direct"` — Defaults to `"html"`.
+
+**Component overrides:**
+
+- `type`: component or `{ [_type]: Component }` for custom Portable Text types.
+- `block`: component or `{ [style]: Component }` (`h1`–`h6`, `blockquote`, `normal`, or custom styles).
+- `list`: component or `{ [listItem]: Component }` (`bullet`, `number`, `menu`, or custom).
+- `listItem`: component or `{ [listItem]: Component }` (`bullet`, `number`, `menu`, or custom).
+- `mark`: component or `{ [markType]: Component }` (`code`, `em`, `link`, `strike-through`, `strong`, `underline`, or custom).
+- `text`: `Component<TextNode>` — renders text spans.
+- `hardBreak`: `Component<TextNode>` — renders `\n` (default `<br />`).
+- Fallbacks: `unknownType`, `unknownBlock`, `unknownList`, `unknownListItem`, `unknownMark`.
+
+> Important: `components` prop — all keys are singular, unlike `@portabletext/react`.
+
+**Custom component props:**
+
+- `node`: the Portable Text node (not `value`).
+- `index`: `number` — index within the parent's children.
+- `isInline`: `boolean` — whether the node is rendered inline.
+- Type aliases from `"astro-portabletext/types"`: `BlockProps`, `ListProps`, `ListItemProps`, `MarkProps<MarkDef>` (with consumer-defined `MarkDef`), `TextNodeProps`, `TypedObjectProps`, `Props<CustomNode>`.
+- Render child content with `<slot />`, except for `text` and `hardBreak` nodes.
+
+> Hint: `Astro.props` is shaped as `Props<N>` with `N` representing the shape of the `node`.
+
+**Slots (`v0.11.0+`):**
+
+Docs and example: https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/portabletext-component.md#slots
+
+- Intercept and decorate rendered nodes using named `slot` render callbacks (`block`, `hardBreak`, `list`, `listItem`, `mark`, `text`, `type`).
+- Slot containers can use any wrapper element name; Astro removes the wrapper from the rendered output.
+
+**Utility functions:**
+
+Docs: https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/utility-functions.md
+
+- `usePortableText(node)`: call inside a custom Astro component passed to `components`; returns `{ getDefaultComponent, getUnknownComponent, render }`. Always pass the original `node` reference.
+- `mergeComponents(components, overrides)`: merges two `SomePortableTextComponents` objects.
+- `toPlainText(block)`: extracts plain text from Portable Text block(s) (from `@portabletext/toolkit`).
+- `spanToPlainText(span)` (`v0.11.0+`): extracts plain text from a nested Portable Text span (from `@portabletext/toolkit`).
+- `uriLooksSafe(uri)` (`v1.1.0+`): checks whether a URI uses a supported protocol or URI format, returning `true` or `false` (from `@portabletext/toolkit`).
+
+> Hint: Import from `"astro-portabletext"` (`v1.0.0+`).
+
+## Docs
+
+- [Getting Started](https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/getting-started.md): Installation and basic component, custom component, and slot usage.
+- [PortableText Component](https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/portabletext-component.md): Full props, default HTML output mapping, custom components, and slots reference.
+- [Utility Functions](https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/utility-functions.md): API reference for `usePortableText`, `mergeComponents`, `toPlainText`, `spanToPlainText`, and `uriLooksSafe`.
+- [TypeScript Types](https://raw.githubusercontent.com/theisel/astro-portabletext/main/docs/types/README.md): Index of generated TypeScript interface and type alias definitions.
+
+## Examples
+
+- [Examples Overview](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/README.md): Index of all example components.
+- [PortableTextBasic.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/PortableTextBasic.astro): Basic `<PortableText />` usage.
+- [PortableTextMappedType.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/PortableTextMappedType.astro): Mapping custom components to node types.
+- [PortableTextMappedTypeProperty.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/PortableTextMappedTypeProperty.astro): Mapping custom components to node type properties.
+- [PortableTextSlots.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/PortableTextSlots.astro): Customizing output with named Astro slots.
+- [Block.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/Block.astro): Custom block style component.
+- [BlockWithRenderFunction.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/BlockWithRenderFunction.astro): Fine-grained child rendering via `usePortableText(node).render`.
+- [List.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/List.astro): Custom list component.
+- [ListItem.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/ListItem.astro): Custom list item component.
+- [Mark.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/Mark.astro): Custom mark component with default fallback.
+- [Text.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/Text.astro): Custom text span component.
+- [Type.astro](https://raw.githubusercontent.com/theisel/astro-portabletext/main/examples/Type.astro): Custom Portable Text type component.
+
+## Optional
+
+- [Package README](https://raw.githubusercontent.com/theisel/astro-portabletext/main/astro-portabletext/README.md): Package overview and API summary.
+- [Changelog](https://raw.githubusercontent.com/theisel/astro-portabletext/main/astro-portabletext/CHANGELOG.md): Release history and breaking changes.
+- [Demo Overview](https://raw.githubusercontent.com/theisel/astro-portabletext/main/demo/README.md): Interactive demo project information.

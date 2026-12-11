@@ -2,14 +2,17 @@
   "name": "astro-portabletext",
   "version": "1.0.1",
   "type": "module",
-  "description": "A flexible and customizable library for rendering Portable Text content in your Astro projects",
+  "description": "A native Astro renderer for the Portable Text content format.",
   "keywords": [
     "astro",
-    "withastro",
     "astro-component",
+    "cms",
     "portable-text",
+    "portabletext",
+    "rich-text",
+    "richtext",
     "typescript",
-    "ui"
+    "withastro"
   ],
   "author": "Tom Theisel <tom.theisel@gmail.com>",
   "license": "ISC",
@@ -27,8 +30,9 @@
   },
   "files": [
     "CHANGELOG.md",
-    "components",
-    "lib"
+    "components/*.{astro,ts}",
+    "lib",
+    "llms.txt"
   ],
   "repository": {
     "type": "git",
@@ -40,13 +44,14 @@
   },
   "homepage": "https://github.com/theisel/astro-portabletext#readme",
   "scripts": {
+    "check": "pnpm check:astro && pnpm check:ts",
     "check:astro": "astro check --root components",
     "check:ts": "pnpm exec tsc --noEmit",
-    "check": "pnpm check:astro && pnpm check:ts"
+    "deps-up:safe-install": "pnpm up --lockfile-only && pnpm audit && pnpm install"
   },
   "dependencies": {
-    "@portabletext/toolkit": "^6.0.0",
-    "@portabletext/types": "^4.0.2"
+    "@portabletext/toolkit": "^6.1.1",
+    "@portabletext/types": "^4.0.3"
   },
   "peerDependencies": {
     "astro": ">=4.6.0"

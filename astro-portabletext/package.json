@@ -30,7 +30,7 @@
   },
   "files": [
     "CHANGELOG.md",
-    "components",
+    "components/*.{astro,ts}",
     "lib",
     "llms.txt"
   ],

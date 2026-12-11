@@ -41,8 +41,22 @@ test("link", async () => {
   expect($children.text()).toBe("test.com");
 });
 
-test("link_missing_href", async () => {
+test("link type with missing href", async () => {
   const $ = await fetchContent("mark/link-missing-href");
+  const $elements = $("body > *");
+
+  expect($elements.length).toBe(1);
+  expect($elements.get(0)?.name).toBe("p");
+
+  const $children = $elements.children();
+  expect($children.length).toBe(1);
+  expect($children.get(0)?.name).toBe("a");
+  expect($children.attr("href")).toBe(undefined);
+  expect($children.text()).toBe("test.com");
+});
+
+test("link type with missing markdef", async () => {
+  const $ = await fetchContent("mark/link-missing-markdef");
   const $elements = $("body > *");
 
   expect($elements.length).toBe(1);

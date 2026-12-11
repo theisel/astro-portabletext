@@ -1,5 +1,18 @@
 # astro-portabletext
 
+## [1.1.0](https://github.com/theisel/astro-portabletext/compare/astro-portabletext@1.0.1...astro-portabletext@1.1.0) (2026-12-11)
+
+
+### Features
+
+* **api:** export `uriLooksSafe` function (@portabletext/toolkit) ([#237](https://github.com/theisel/astro-portabletext/issues/237)) ([508d28a](https://github.com/theisel/astro-portabletext/commit/508d28a79e0b3c94f20ff2f047280b3de9d7f159))
+* **deps:** update `@portabletext/toolkit` and `@portabletext/types` ([#237](https://github.com/theisel/astro-portabletext/issues/237)) ([508d28a](https://github.com/theisel/astro-portabletext/commit/508d28a79e0b3c94f20ff2f047280b3de9d7f159))
+
+
+### Bug Fixes
+
+* **component:** guard against nullish `markDef` value ([#237](https://github.com/theisel/astro-portabletext/issues/237)) ([508d28a](https://github.com/theisel/astro-portabletext/commit/508d28a79e0b3c94f20ff2f047280b3de9d7f159))
+
 ## [1.0.1](https://github.com/theisel/astro-portabletext/compare/astro-portabletext@1.0.0...astro-portabletext@1.0.1) (2026-09-16)
 
 

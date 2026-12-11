@@ -1,6 +1,6 @@
 {
   "name": "astro-portabletext",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "description": "A native Astro renderer for the Portable Text content format.",
   "keywords": [
